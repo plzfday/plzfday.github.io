@@ -1,5 +1,5 @@
 #!/bin/sh
-# Reject images over 1 MB and unprocessed photo formats.
+# Reject middle dots (·) in posts, images over 1 MB, and unprocessed photo formats.
 # Run scripts/add_image to resize photos and strip their metadata first.
 # Enable once per clone: git config core.hooksPath .githooks
 
@@ -8,6 +8,13 @@ status=0
 
 for file in $(git diff --cached --name-only --diff-filter=AM); do
   case "$file" in
+    _posts/*)
+      if git show ":$file" | grep -n '·' >&2; then
+        echo "pre-commit: $file uses a middle dot (·). Use a comma or 와/과 instead." >&2
+        status=1
+      fi
+      continue
+      ;;
     *.heic|*.HEIC|*.heif|*.HEIF)
       echo "pre-commit: $file is HEIC. Convert it with scripts/add_image." >&2
       status=1
