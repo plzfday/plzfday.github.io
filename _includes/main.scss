@@ -147,6 +147,33 @@ td code {
   background: var(--code-inline-bg);
 }
 
+table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+th,
+td {
+  padding: 0.5em 0.9em;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  border-bottom-width: 2px;
+  font-weight: 600;
+}
+
+tbody td:first-child {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .highlighter-rouge,
 .highlight {
   margin: 1.25rem 0;
