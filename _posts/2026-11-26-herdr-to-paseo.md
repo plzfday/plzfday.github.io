@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "핸드폰으로 Claude Code·Codex 굴리기: Herdr에서 Paseo로 갈아탄 이유"
+title: "핸드폰으로 Claude Code, Codex 굴리기: Herdr에서 Paseo로 갈아탄 이유"
 date: 2026-11-26 12:00:00 +0900
 categories: tools
 ---
@@ -11,7 +11,7 @@ categories: tools
 
 Herdr는 정말 좋았다. 하지만 회사 데스크탑을 일종의 서버처럼 켜두고 노트북에서 SSH로 접속해서 작업하면서부터 터미널 환경에서 직접 작업하는 것이 점점 불편해지기 시작했다. 특히 이미지를 확인할 때가 문제였다. SSH 환경에서는 Kitty graphics protocol을 지원하는 툴로 이미지를 터미널 안에 렌더링해서 봐야 하는 아주 불편한 파이프라인을 거쳐야 해서 스트레스가 좀 많았다. 어떻게 하면 해결할 수 있을까 ChatGPT와 이리저리 토론을 하다가 Paseo라는 프로그램을 알게 되었고, 생각보다 너무 좋아서 잘 사용하고 있다.
 
-Paseo는 Claude Code, Codex 같은 AI 에이전트를 하나의 화면에서 관리하는 프로그램이다. 내 컴퓨터에 데몬을 띄워두면 데스크탑 앱, 웹, iOS·Android 앱에서 그 데몬에 접속해 에이전트를 부리는 구조라서, 코드는 내 컴퓨터에 그대로 두고 어느 기기에서든 이어서 작업할 수 있다.
+Paseo는 Claude Code, Codex 같은 AI 에이전트를 하나의 화면에서 관리하는 프로그램이다. 내 컴퓨터에 데몬을 띄워두면 데스크탑 앱, 웹, iOS, Android 앱에서 그 데몬에 접속해 에이전트를 부리는 구조라서, 코드는 내 컴퓨터에 그대로 두고 어느 기기에서든 이어서 작업할 수 있다.
 
 ![Paseo 데스크탑 앱. 왼쪽에 workspace와 PR 상태, 가운데에 에이전트와의 대화, 오른쪽에 diff가 보인다]({{ site.image_base }}/herdr-to-paseo/desktop.png)
 *Paseo 데스크탑 앱 (출처: [Paseo 공식 사이트](https://paseo.sh))*
@@ -45,14 +45,14 @@ Paseo는 내가 불편해했던 것들을 싹 다 해결해주었다. 오른쪽 
 
 |  | Herdr | Paseo |
 |---|---|---|
-| 형태 | 터미널 멀티플렉서 (TUI) | 데스크탑·웹·모바일 앱 (GUI) |
+| 형태 | 터미널 멀티플렉서 (TUI) | 데스크탑, 웹, 모바일 앱 (GUI) |
 | 설치 | Rust 단일 바이너리 | 데몬 + 앱 |
 | 이미지 확인 | 터미널 렌더링 툴 필요 | chat 화면에 바로 표시 |
 | git diff | 별도 도구 필요 (나는 SourceGit 포크) | 오른쪽 사이드바 |
-| PR·CI 상태 | 별도 앱 | 왼쪽 사이드바 (GitHub만) |
-| 모바일 | SSH 터미널 앱으로 접속 | iOS·Android 네이티브 앱 |
+| PR, CI 상태 | 별도 앱 | 왼쪽 사이드바 (GitHub만) |
+| 모바일 | SSH 터미널 앱으로 접속 | iOS, Android 네이티브 앱 |
 | CLI 고유 기능 | 터미널 그대로라 전부 사용 가능 | chat 모드에서는 공통 기능만 |
-| 가격 | 오픈소스 | 무료·오픈소스 |
+| 가격 | 오픈소스 | 무료, 오픈소스 |
 
 ## 아쉬운 점
 
