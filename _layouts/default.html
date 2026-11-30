@@ -9,10 +9,25 @@
         if (theme) document.documentElement.dataset.theme = theme;
       } catch (e) {}
     </script>
-    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
     <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
     <link rel="preload" href="{{ '/assets/fonts/Caveat-600-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     {% seo %}
+    {% if page.url == '/' %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": {{ site.author | jsonify }},
+        "url": {{ '/' | absolute_url | jsonify }},
+        "sameAs": [
+          "https://github.com/{{ site.github_username }}",
+          "https://www.linkedin.com/in/{{ site.linkedin_username }}",
+          "https://plzfdaylife.tistory.com/"
+        ]
+      }
+    </script>
+    {% endif %}
     <meta name="naver-site-verification" content="602b1420fb8cf9653b4e44747c7ed7ef75de759c" />
     {% include analytics.html %}
     <style>
