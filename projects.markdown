@@ -80,6 +80,14 @@ description: Things Dongyeon Park is building, and why.
 
 <section class="project">
   <div class="project-head">
+    <h2 class="project-name"><a href="https://github.com/plzfday/paseo-bitbucket-pr">Bitbucket PR for Paseo ↗</a></h2>
+  </div>
+  <p class="project-tagline">Bitbucket pull requests on your Paseo sidebar.</p>
+  <p class="project-why">Paseo shows each workspace's GitHub pull request on its row, but nothing for Bitbucket. I couldn't tell which workspaces were already merged and safe to archive.</p>
+</section>
+
+<section class="project">
+  <div class="project-head">
     <h2 class="project-name"><a href="https://github.com/plzfday/project625">Enhancing Fourier Neural Operator ↗</a></h2>
     <span class="project-status">Done</span>
   </div>
