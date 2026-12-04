@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Tell IndexNow search engines (Naver, Bing, and others) about new or updated pages.
+
+Usage:
+  scripts/indexnow posts/herdr-to-paseo      # one or more paths or full URLs
+  scripts/indexnow --all                     # every URL in the live sitemap
+
+Run it after the change is live on the site: engines fetch the page right away.
+The key file at the site root proves we own the host.
+"""
+
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+ENDPOINT = "https://api.indexnow.org/indexnow"
+KEY_PATTERN = re.compile(r"^[0-9a-f]{32}$")
+
+
+def site_url():
+    config = (REPO_ROOT / "_config.yml").read_text(encoding="utf-8")
+    match = re.search(r'^url:\s*"?([^"\s]+)"?', config, re.MULTILINE)
+    if not match:
+        sys.exit("indexnow: no url in _config.yml")
+    return match.group(1).rstrip("/")
+
+
+def find_key():
+    keys = [p.stem for p in REPO_ROOT.glob("*.txt") if KEY_PATTERN.match(p.stem)]
+    if len(keys) != 1:
+        sys.exit(f"indexnow: expected one <key>.txt at the repo root, found {len(keys)}")
+    return keys[0]
+
+
+def sitemap_urls(base):
+    with urllib.request.urlopen(f"{base}/sitemap.xml", timeout=30) as response:
+        return re.findall(r"<loc>([^<]+)</loc>", response.read().decode("utf-8"))
+
+
+def to_url(base, arg):
+    if arg.startswith(("http://", "https://")):
+        return arg
+    return f"{base}/{arg.lstrip('/')}"
+
+
+def main(args):
+    if not args or args == ["-h"] or args == ["--help"]:
+        sys.exit(__doc__.strip())
+    base = site_url()
+    key = find_key()
+    urls = sitemap_urls(base) if args == ["--all"] else [to_url(base, a) for a in args]
+
+    body = json.dumps({
+        "host": base.split("://", 1)[1],
+        "key": key,
+        "keyLocation": f"{base}/{key}.txt",
+        "urlList": urls,
+    }).encode("utf-8")
+    request = urllib.request.Request(
+        ENDPOINT, data=body, headers={"Content-Type": "application/json; charset=utf-8"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            status = response.status
+    except urllib.error.HTTPError as error:
+        sys.exit(f"indexnow: HTTP {error.code} {error.reason}: {error.read().decode(errors='replace')}")
+
+    # 200 means accepted; 202 means accepted while the key is still being verified.
+    print(f"indexnow: HTTP {status}, submitted {len(urls)} URL(s)")
+    for url in urls:
+        print(f"  {url}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

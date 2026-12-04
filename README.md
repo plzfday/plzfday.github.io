@@ -39,3 +39,13 @@ Pretendard is subset to the characters the site uses. After a post with rare cha
 ```
 scripts/og_image
 ```
+
+## IndexNow
+
+Naver, Bing and other IndexNow engines crawl a page as soon as they are told about it. After a new or updated post is live, run:
+
+```
+scripts/indexnow posts/<post-slug>
+```
+
+`scripts/indexnow --all` submits every URL in the live sitemap. The `<key>.txt` file at the repo root proves ownership of the domain, so keep it. Google does not support IndexNow.
