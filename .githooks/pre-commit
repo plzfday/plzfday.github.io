@@ -1,10 +1,12 @@
 #!/bin/sh
 # Reject middle dots (·) in posts, images over 1 MB, and unprocessed photo formats.
+# Render link-preview images when a post or their template is staged, and add them to the commit.
 # Run scripts/add_image to resize photos and strip their metadata first.
 # Enable once per clone: git config core.hooksPath .githooks
 
 limit=1048576
 status=0
+render_previews=0
 
 for file in $(git diff --cached --name-only --diff-filter=AM); do
   case "$file" in
@@ -13,6 +15,11 @@ for file in $(git diff --cached --name-only --diff-filter=AM); do
         echo "pre-commit: $file uses a middle dot (·). Use a comma or 와/과 instead." >&2
         status=1
       fi
+      render_previews=1
+      continue
+      ;;
+    scripts/og.html|scripts/og_image|assets/favicon.svg)
+      render_previews=1
       continue
       ;;
     *.heic|*.HEIC|*.heif|*.HEIF)
@@ -29,5 +36,17 @@ for file in $(git diff --cached --name-only --diff-filter=AM); do
     status=1
   fi
 done
+
+if [ "$render_previews" = 1 ]; then
+  if scripts/og_image >&2; then
+    git add -u assets/og 2>/dev/null
+    for post in $(git ls-files _posts); do
+      image="assets/og/$(basename "$post" | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2}-//; s/\.[^.]*$//').png"
+      [ -f "$image" ] && git add "$image"
+    done
+  else
+    echo "pre-commit: could not render link-preview images. Posts without one use the site image." >&2
+  fi
+fi
 
 exit $status

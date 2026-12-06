@@ -1,35 +1,51 @@
 <!DOCTYPE html>
-<!-- Link-preview image template. Render with scripts/og_image. -->
+<!-- Link-preview image template. Render with scripts/og_image.
+     ?lang=ko|en renders the site card. Adding ?title=…&meta=… renders a post card. -->
 <html>
 <head>
 <meta charset="utf-8">
 <style>
-  @font-face { font-family: "Caveat"; font-weight: 600; src: url("../assets/fonts/Caveat-600-latin.woff2"); }
   @font-face { font-family: "Pretendard"; font-weight: 400; src: url("../_fonts-src/Pretendard-Regular.woff2"); }
+  @font-face { font-family: "Pretendard"; font-weight: 700; src: url("../_fonts-src/Pretendard-Bold.woff2"); }
   html, body { margin: 0; }
   body {
     width: 1200px; height: 630px; box-sizing: border-box;
-    display: flex; flex-direction: column;
-    padding: 96px 110px 0; background: #1c5c46; color: #fcfcf9;
-    font-family: "Pretendard", sans-serif; border-bottom: 14px solid #164a38;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 64px 88px 86px; background: #fcfcf9; color: #1f1f1c;
+    border-bottom: 18px solid #ffd60a;
+    font-family: "Pretendard", sans-serif; letter-spacing: -0.03em;
   }
-  .title { margin: 0 0 0 16px; font: 600 168px/1 "Caveat", cursive; }
-  .lede { margin: 44px 0 0; color: #cfe3d9; font-size: 40px; line-height: 1.45; letter-spacing: -0.01em; }
-  .foot { margin-top: auto; padding-bottom: 96px; color: #cfe3d9; font-size: 30px; }
+  img { width: 160px; height: 160px; }
+  p { margin: 0; }
+  #title { font-weight: 700; font-size: 48px; line-height: 1.3; }
+  .post { padding-bottom: 50px; }
+  .post img { width: 112px; height: 112px; }
+  .post #title { font-size: 80px; line-height: 1.18; letter-spacing: -0.04em; word-break: keep-all; text-wrap: balance; }
+  .post #meta { margin-top: 26px; color: #6b6b63; font-size: 30px; text-transform: capitalize; }
 </style>
 </head>
 <body>
-  <p class="title">Gnod</p>
-  <p class="lede" id="lede"></p>
-  <div class="foot"><span id="name"></span></div>
+  <img src="../assets/favicon.svg" alt="">
+  <div>
+    <p id="title"></p>
+    <p id="meta"></p>
+  </div>
   <script>
-    var copy = {
-      ko: { lede: "소프트웨어 엔지니어 박동연입니다.<br>만들고, 배우고, 생각한 것들을 기록합니다.", name: "박동연" },
-      en: { lede: "I'm Dongyeon, a software engineer in South Korea.<br>I write about what I build, learn, and think about.", name: "Dongyeon Park" }
-    }[location.hash.slice(1) || "ko"];
-    document.documentElement.lang = location.hash.slice(1) || "ko";
-    document.getElementById("lede").innerHTML = copy.lede;
-    document.getElementById("name").textContent = copy.name;
+    var query = new URLSearchParams(location.search);
+    var lang = query.get("lang") || "ko";
+    var title = document.getElementById("title");
+    document.documentElement.lang = lang;
+    if (query.has("title")) {
+      document.body.className = "post";
+      title.textContent = query.get("title");
+      document.getElementById("meta").textContent = query.get("meta");
+      for (var size = 80; size > 48 && title.offsetHeight > 300; size -= 4) title.style.fontSize = size + "px";
+    } else {
+      title.textContent = {
+        ko: "소프트웨어 엔지니어 박동연입니다.",
+        en: "I'm Dongyeon, a software engineer in South Korea."
+      }[lang];
+    }
   </script>
 </body>
 </html>

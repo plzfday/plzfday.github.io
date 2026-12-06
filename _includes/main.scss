@@ -4,7 +4,8 @@
   --fg: light-dark(#1f1f1c, #e8e6df);
   --muted: light-dark(#6b6b63, #9c9b91);
   --line: light-dark(#ddddcf, #34342e);
-  --link: light-dark(#1c5c46, #7cc4a6);
+  --link: light-dark(#1f1f1c, #ffd60a);
+  --accent: #ffd60a;
   --code-fg: light-dark(#20201c, #e3e1d8);
   --code-bg: light-dark(#f3f1e8, #1f1f1b);
   --code-border: light-dark(#d8d2c0, #34342e);
@@ -73,15 +74,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Caveat";
-  src: url("{{ '/assets/fonts/Caveat-600-latin.woff2' | relative_url }}")
-    format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -107,6 +99,9 @@ body {
 
 a {
   color: var(--link);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.2em;
 }
 
 [hidden] {
@@ -270,22 +265,18 @@ blockquote {
 
 .site-title {
   margin: 0;
-  font-size: 2.6rem;
+  font-size: 1.5rem;
   line-height: 1;
 }
 
 .site-title a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: inherit;
   text-decoration: none;
-  font-family: "Caveat", "Apple Chancery", "Snell Roundhand", cursive;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.site-description {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .site-nav {
@@ -310,8 +301,8 @@ blockquote {
 .site-nav > a.is-active {
   color: var(--fg);
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--link);
+  text-decoration: underline var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .site-social {
@@ -506,18 +497,16 @@ blockquote {
 
 .not-found-code {
   margin: 0;
-  font-family: "Caveat", "Apple Chancery", "Snell Roundhand", cursive;
   font-size: 5rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
   color: var(--muted);
 }
 
 .page-lede {
   margin: 0 0 40px;
-  font-family: "Caveat", "Apple Chancery", "Snell Roundhand", cursive;
-  font-size: 1.6rem;
-  line-height: 1.3;
+  font-size: 1.15rem;
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -561,7 +550,7 @@ blockquote {
 .post-category-link:hover,
 .post-category-link:focus-visible {
   color: var(--link);
-  text-decoration: underline;
+  text-decoration: underline var(--accent);
 }
 
 .post-category-link:focus-visible {
@@ -614,7 +603,7 @@ blockquote {
 .post-list-link:hover,
 .post-list-link:focus-visible {
   color: var(--link);
-  text-decoration: underline;
+  text-decoration: underline var(--accent);
 }
 
 .post-list-link:focus-visible {

@@ -11,8 +11,13 @@
     </script>
     <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
     <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
-    <link rel="preload" href="{{ '/assets/fonts/Caveat-600-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-    {% seo %}
+    {% capture seo_tags %}{% seo %}{% endcapture %}
+    {% if page.layout == 'post' and page.image == '/assets/og-default.png' %}
+      {% capture post_image %}/assets/og/{{ page.slug }}.png{% endcapture %}
+      {% assign post_image_file = site.static_files | where: "path", post_image | first %}
+      {% if post_image_file %}{% assign seo_tags = seo_tags | replace: page.image, post_image %}{% endif %}
+    {% endif %}
+    {{ seo_tags }}
     {% if page.url == '/' %}
     <script type="application/ld+json">
       {
@@ -39,7 +44,7 @@
       {% if page.url == '/' %}{% assign title_tag = 'h1' %}{% else %}{% assign title_tag = 'p' %}{% endif %}
       <header class="site-header">
         <div class="site-header-bar">
-          <{{ title_tag }} class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></{{ title_tag }}>
+          <{{ title_tag }} class="site-title"><a href="{{ '/' | relative_url }}"><img src="{{ '/assets/favicon.svg' | relative_url }}" alt="" width="30" height="30">{{ site.title }}</a></{{ title_tag }}>
           <nav class="site-nav" aria-label="Main">
             {% assign posts_section = false %}
             {% if page.url == '/archive/' or page.layout == 'post' %}{% assign posts_section = true %}{% endif %}
@@ -54,9 +59,6 @@
             </span>
           </nav>
         </div>
-        {% if site.description %}
-          <p class="site-description">{{ site.description }}</p>
-        {% endif %}
       </header>
 
       <main class="site-main">

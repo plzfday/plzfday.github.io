@@ -34,7 +34,7 @@ Pretendard is subset to the characters the site uses. After a post with rare cha
 
 ## Link-preview images
 
-`assets/og-default.png` (Korean, site-wide) and `assets/og-en.png` (English pages) are rendered from `scripts/og.html`. Edit the copy there, then run:
+`assets/og-default.png` (Korean, site-wide), `assets/og-en.png` (English pages), and one `assets/og/<slug>.png` per post are rendered from `scripts/og.html`. The post images show the post's title, date, and category. The pre-commit hook renders them whenever a post is committed, and a post without an image falls back to the site image. To render by hand, for example after editing the template, run:
 
 ```
 scripts/og_image

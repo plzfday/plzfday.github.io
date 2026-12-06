@@ -5,7 +5,7 @@ layout: page
 title: Dongyeon Park
 heading: About
 permalink: /about/
-description: "I'm Dongyeon, a software engineer in South Korea. I write about what I build, learn, and think about."
+description: "I'm Dongyeon, a software engineer in South Korea."
 ---
 
 <style>
@@ -65,7 +65,7 @@ description: "I'm Dongyeon, a software engineer in South Korea. I write about wh
   }
 </style>
 
-<p class="page-lede">I'm Dongyeon, a software engineer in South Korea. I write about what I build, learn, and think about.</p>
+<p class="page-lede">I'm Dongyeon, a software engineer in South Korea.</p>
 
 <p class="about-intro">At work, I build testing software for automotive security.</p>
 

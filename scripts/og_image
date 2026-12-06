@@ -1,20 +1,99 @@
-#!/bin/sh
-# Render link-preview images from scripts/og.html with a headless Chromium browser.
-#   assets/og-default.png  Korean, used site-wide
-#   assets/og-en.png       English, used by About and Projects
-set -e
-cd "$(dirname "$0")/.."
-for app in "Google Chrome" "Chromium" "Brave Browser" "Microsoft Edge"; do
-  bin="/Applications/$app.app/Contents/MacOS/$app"
-  [ -x "$bin" ] && break
-done
-[ -x "$bin" ] || { echo "og_image: no Chromium-based browser found" >&2; exit 1; }
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pyyaml"]
+# ///
+"""Render link-preview images from scripts/og.html with a headless Chromium browser.
 
-render() {
-  "$bin" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
-    --window-size=1200,630 --virtual-time-budget=2000 \
-    --screenshot="$PWD/$2" "file://$PWD/scripts/og.html#$1" 2>/dev/null
-  echo "wrote $2"
-}
-render ko assets/og-default.png
-render en assets/og-en.png
+    assets/og-default.png   Korean, site-wide
+    assets/og-en.png        English, used by About and Projects
+    assets/og/<slug>.png    one per post, showing its title
+
+Rerun after adding, renaming, or retitling a post:
+
+    scripts/og_image
+
+Posts that set their own `image:` are skipped. Images whose post is gone are removed.
+"""
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import urlencode
+
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+TEMPLATE = REPO_ROOT / "scripts" / "og.html"
+SOURCES = [TEMPLATE, REPO_ROOT / "assets" / "favicon.svg", Path(__file__).resolve()]
+POST_IMAGES = REPO_ROOT / "assets" / "og"
+BROWSERS = ["Google Chrome", "Chromium", "Brave Browser", "Microsoft Edge"]
+
+
+def find_browser():
+    for app in BROWSERS:
+        binary = Path(f"/Applications/{app}.app/Contents/MacOS/{app}")
+        if binary.exists():
+            return binary
+    sys.exit("og_image: no Chromium-based browser found")
+
+
+def render(browser, output, inputs, **params):
+    newest_input = max(path.stat().st_mtime for path in [*SOURCES, *inputs])
+    if output.exists() and output.stat().st_mtime > newest_input:
+        return
+    subprocess.run(
+        [
+            browser,
+            "--headless",
+            "--disable-gpu",
+            "--hide-scrollbars",
+            "--force-device-scale-factor=1",
+            "--window-size=1200,630",
+            "--virtual-time-budget=2000",
+            f"--screenshot={output}",
+            f"{TEMPLATE.as_uri()}?{urlencode(params)}",
+        ],
+        stderr=subprocess.DEVNULL,
+        check=True,
+    )
+    print(f"wrote {output.relative_to(REPO_ROOT)}")
+
+
+def first_category(value):
+    if isinstance(value, str):
+        value = value.split()
+    return value[0] if value else ""
+
+
+def main():
+    browser = find_browser()
+    render(browser, REPO_ROOT / "assets" / "og-default.png", [], lang="ko")
+    render(browser, REPO_ROOT / "assets" / "og-en.png", [], lang="en")
+
+    POST_IMAGES.mkdir(exist_ok=True)
+    expected = set()
+    for post in sorted((REPO_ROOT / "_posts").glob("*.m*")):
+        front_matter = yaml.safe_load(post.read_text(encoding="utf-8").split("---", 2)[1])
+        if "image" in front_matter:
+            continue
+        output = POST_IMAGES / (re.sub(r"^\d{4}-\d{2}-\d{2}-", "", post.stem) + ".png")
+        expected.add(output)
+        meta = [str(front_matter["date"])[:10], first_category(front_matter.get("categories"))]
+        render(
+            browser,
+            output,
+            [post],
+            lang=front_matter.get("lang", "ko"),
+            title=front_matter["title"],
+            meta=" · ".join(part for part in meta if part),
+        )
+
+    for stale in set(POST_IMAGES.glob("*.png")) - expected:
+        stale.unlink()
+        print(f"removed {stale.relative_to(REPO_ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
