@@ -13,7 +13,7 @@ Herdr는 정말 좋았다. 하지만 회사 데스크탑을 일종의 서버처�
 
 Paseo는 Claude Code, Codex 같은 AI 에이전트를 하나의 화면에서 관리하는 프로그램이다. 내 컴퓨터에 데몬을 띄워두면 데스크탑 앱, 웹, iOS, Android 앱에서 그 데몬에 접속해 에이전트를 부리는 구조라서, 코드는 내 컴퓨터에 그대로 두고 어느 기기에서든 이어서 작업할 수 있다.
 
-![Paseo 데스크탑 앱. 왼쪽에 workspace와 PR 상태, 가운데에 에이전트와의 대화, 오른쪽에 diff가 보인다]({{ site.image_base }}/herdr-to-paseo/desktop.png)
+![Paseo 데스크탑 앱. 왼쪽에 workspace와 PR 상태, 가운데에 에이전트와의 대화, 오른쪽에 diff가 보인다]({{ site.image_base }}/herdr-to-paseo/desktop.webp){: width="1440" height="867" fetchpriority="high"}
 *Paseo 데스크탑 앱 (출처: [Paseo 공식 사이트](https://paseo.sh))*
 
 ## Chat 모드
@@ -28,7 +28,7 @@ Paseo는 Claude Code, Codex 같은 AI 에이전트를 하나의 화면에서 관
 
 이것이 어디서 더 빛을 발하냐면, 바로 모바일 환경이다. 기존에 터미널로는 일단 접속하는 것부터 불편했고, 접속하더라도 프롬프트를 치고 읽는 화면 자체가 너무 작아서 많이 불편했다. 그런데 UI가 채팅 형태로 바뀌다 보니 ChatGPT 앱을 사용하는 것과 별반 다른 경험이 아니다. 본격적으로 테스팅을 해야 되는 상황이 아니라면 핸드폰 앱으로만 일을 해도 될 정도이다.
 
-![Paseo 모바일 앱. 세션 목록, 호스트 설정, diff, 터미널 화면]({{ site.image_base }}/herdr-to-paseo/mobile.png)
+![Paseo 모바일 앱. 세션 목록, 호스트 설정, diff, 터미널 화면]({{ site.image_base }}/herdr-to-paseo/mobile.webp){: width="1440" height="871" loading="lazy"}
 *Paseo 모바일 앱 (출처: [Paseo 공식 사이트](https://paseo.sh))*
 
 ## diff와 PR까지 한 곳에서
